@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+tests
+.atl
+.claude
+AGENTS.md
+*.tsbuildinfo
+.env
+.env.*

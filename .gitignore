@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local application data
+data/*.sqlite*
+
+# Tooling and operating system files
+.atl/
+.claude/
+AGENTS.md
+.DS_Store
+*.log

@@ -1,0 +1,749 @@
+:root {
+  --chart-canvas: oklch(0.965 0.008 245);
+  --chart-surface: oklch(0.995 0.003 245);
+  --chart-surface-muted: oklch(0.948 0.009 245);
+  --chart-ink: oklch(0.23 0.022 245);
+  --chart-muted: oklch(0.51 0.025 245);
+  --chart-faint: oklch(0.67 0.018 245);
+  --chart-line: oklch(0.88 0.018 245);
+  --chart-accent: oklch(0.49 0.14 250);
+  --chart-accent-soft: oklch(0.94 0.035 250);
+  --chart-danger: oklch(0.55 0.16 25);
+  --chart-danger-soft: oklch(0.95 0.035 25);
+  --chart-space-1: 0.25rem;
+  --chart-space-2: 0.5rem;
+  --chart-space-3: 0.75rem;
+  --chart-space-4: 1rem;
+  --chart-space-5: 1.25rem;
+  --chart-space-6: 1.5rem;
+  --chart-space-8: 2rem;
+  --chart-space-10: 2.5rem;
+  --chart-border: 0.0625rem solid var(--chart-line);
+  --chart-radius: 0.5rem;
+  --chart-sidebar: 21rem;
+  --chart-header: 4.25rem;
+  --chart-shadow: 0 0.75rem 2.5rem oklch(0.22 0.025 245 / 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--chart-canvas);
+  color: var(--chart-ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 0.125rem solid var(--chart-accent);
+  outline-offset: 0.125rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+.studio-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: var(--chart-header) minmax(0, 1fr);
+}
+
+.studio-header {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) auto minmax(15rem, 1fr);
+  align-items: center;
+  gap: var(--chart-space-6);
+  padding: 0 var(--chart-space-6);
+  background: var(--chart-surface);
+  border-bottom: var(--chart-border);
+}
+
+.brand-lockup,
+.header-actions,
+.editor-actions,
+.preview-toolbar-controls,
+.stepper-row,
+.section-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--chart-space-3);
+}
+
+.brand-lockup {
+  gap: var(--chart-space-3);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  background: var(--chart-ink);
+  color: var(--chart-surface);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.brand-name {
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.brand-caption,
+.local-status,
+.save-status,
+.zoom-label,
+.source-count {
+  color: var(--chart-muted);
+  font-size: 0.75rem;
+}
+
+.local-status {
+  display: flex;
+  align-items: center;
+  gap: var(--chart-space-2);
+}
+
+.header-actions {
+  justify-content: flex-end;
+}
+
+.studio-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--chart-sidebar) minmax(0, 1fr);
+}
+
+.library-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--chart-surface);
+  border-right: var(--chart-border);
+}
+
+.library-header,
+.editor-header,
+.section-editor-header,
+.source-header,
+.notes-header,
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--chart-space-4);
+}
+
+.library-header {
+  padding: var(--chart-space-6);
+  border-bottom: var(--chart-border);
+}
+
+.library-header h1,
+.editor-header h1,
+.preview-toolbar h1 {
+  font-size: 1.125rem;
+}
+
+.eyebrow {
+  margin-bottom: var(--chart-space-1);
+  color: var(--chart-accent);
+  font-size: 0.6875rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.library-controls {
+  display: grid;
+  gap: var(--chart-space-3);
+  padding: var(--chart-space-4) var(--chart-space-6);
+  border-bottom: var(--chart-border);
+}
+
+.library-list {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+
+.library-list > ul {
+  list-style: none;
+}
+
+.library-row {
+  position: relative;
+  border-bottom: var(--chart-border);
+}
+
+.library-row.is-selected {
+  background: var(--chart-accent-soft);
+}
+
+.library-row-select {
+  display: grid;
+  width: 100%;
+  gap: var(--chart-space-1);
+  padding: var(--chart-space-4) var(--chart-space-6);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-row-select strong {
+  overflow: hidden;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-row-select small {
+  overflow: hidden;
+  color: var(--chart-muted);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-row-actions {
+  display: flex;
+  gap: var(--chart-space-1);
+  padding: 0 var(--chart-space-6) var(--chart-space-3);
+}
+
+.empty-library,
+.workspace-empty {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--chart-space-3);
+  min-height: 12rem;
+  padding: var(--chart-space-6);
+  color: var(--chart-muted);
+}
+
+.workspace-empty {
+  justify-items: center;
+  min-height: 70vh;
+  text-align: center;
+}
+
+.workspace-empty h1 {
+  color: var(--chart-ink);
+  font-size: clamp(1.5rem, 2vw, 2.25rem);
+}
+
+.editor-workspace {
+  min-width: 0;
+  min-height: 0;
+  background: var(--chart-canvas);
+}
+
+.editor-panel {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.editor-header {
+  padding: var(--chart-space-6) var(--chart-space-8);
+  background: var(--chart-surface);
+  border-bottom: var(--chart-border);
+}
+
+.editor-scroll {
+  display: grid;
+  align-content: start;
+  gap: var(--chart-space-6);
+  max-width: 68rem;
+  width: 100%;
+  padding: var(--chart-space-8);
+  overflow: auto;
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--chart-space-4);
+  padding-bottom: var(--chart-space-6);
+  border-bottom: var(--chart-border);
+}
+
+.metadata-grid h2,
+.section-editor h2,
+.source-editor h2,
+.notes-editor h2,
+.preview-settings h2,
+.song-map h2 {
+  font-size: 0.9375rem;
+}
+
+.metadata-grid h2 {
+  grid-column: 1 / -1;
+}
+
+.transpose-control {
+  display: grid;
+  align-content: end;
+  gap: var(--chart-space-2);
+}
+
+.field-label {
+  color: var(--chart-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.stepper-row strong {
+  min-width: 2rem;
+  color: var(--chart-accent);
+  text-align: center;
+}
+
+.section-editor,
+.source-editor,
+.notes-editor {
+  display: grid;
+  gap: var(--chart-space-4);
+  padding: var(--chart-space-6);
+  background: var(--chart-surface);
+  border: var(--chart-border);
+  border-radius: var(--chart-radius);
+}
+
+.section-editor-header p,
+.source-header p,
+.notes-header p {
+  color: var(--chart-muted);
+  font-size: 0.75rem;
+}
+
+.section-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--chart-space-2);
+}
+
+.section-chip {
+  padding: var(--chart-space-2) var(--chart-space-3);
+  border: var(--chart-border);
+  border-radius: 2rem;
+  background: var(--chart-surface);
+  color: var(--chart-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.section-chip:hover,
+.section-chip.is-active {
+  border-color: var(--chart-accent);
+  background: var(--chart-accent-soft);
+  color: var(--chart-accent);
+}
+
+.section-tools {
+  justify-content: flex-end;
+}
+
+.section-tools > :first-child {
+  margin-right: auto;
+  min-width: 12rem;
+}
+
+.source-editor textarea,
+.notes-editor textarea {
+  min-height: 10rem;
+  background: oklch(0.975 0.006 245);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1.55;
+}
+
+.notes-editor textarea {
+  min-height: 7rem;
+}
+
+.parser-errors,
+.preview-errors {
+  display: grid;
+  gap: var(--chart-space-2);
+  padding: var(--chart-space-4);
+  border: var(--chart-border);
+  border-color: var(--chart-danger);
+  border-radius: var(--chart-radius);
+  background: var(--chart-danger-soft);
+  color: var(--chart-danger);
+  font-size: 0.75rem;
+}
+
+.parser-errors ul,
+.preview-errors ul {
+  display: grid;
+  gap: var(--chart-space-1);
+  padding-left: var(--chart-space-4);
+}
+
+.preview-dialog {
+  width: min(96vw, 92rem);
+  height: min(94vh, 58rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--chart-radius);
+  box-shadow: var(--chart-shadow);
+  color: var(--chart-ink);
+  overflow: hidden;
+}
+
+.preview-dialog::backdrop {
+  background: oklch(0.16 0.02 245 / 0.48);
+}
+
+.preview-dialog.is-maximized {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.preview-window {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--chart-canvas);
+}
+
+.preview-toolbar {
+  padding: var(--chart-space-4) var(--chart-space-6);
+  background: var(--chart-surface);
+  border-bottom: var(--chart-border);
+}
+
+.preview-content {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+}
+
+.preview-settings {
+  display: grid;
+  align-content: start;
+  gap: var(--chart-space-4);
+  padding: var(--chart-space-6);
+  background: var(--chart-surface);
+  border-right: var(--chart-border);
+  overflow: auto;
+}
+
+.export-message {
+  min-height: 1rem;
+  color: var(--chart-accent);
+  font-size: 0.75rem;
+}
+
+.song-map {
+  display: grid;
+  gap: var(--chart-space-3);
+  padding-top: var(--chart-space-5);
+  border-top: var(--chart-border);
+}
+
+.song-map ol {
+  display: grid;
+  gap: var(--chart-space-2);
+  padding-left: var(--chart-space-4);
+  color: var(--chart-muted);
+  font-size: 0.75rem;
+}
+
+.paper-preview {
+  min-width: 0;
+  overflow: auto;
+  padding: var(--chart-space-8);
+  font-size: calc(1rem * var(--preview-scale));
+}
+
+.paper-header,
+.chart-body {
+  width: min(100%, 52rem);
+  margin: 0 auto;
+}
+
+.paper-header {
+  padding: var(--chart-space-8);
+  background: var(--chart-surface);
+  border: var(--chart-border);
+  border-bottom: 0;
+  text-align: center;
+}
+
+.paper-kicker,
+.paper-facts {
+  color: var(--chart-accent);
+  font-size: 0.7em;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.paper-header h2 {
+  margin-top: var(--chart-space-2);
+  font-size: 1.75em;
+}
+
+.paper-header > p:not(.paper-kicker):not(.paper-facts) {
+  margin-top: var(--chart-space-2);
+  color: var(--chart-muted);
+  font-size: 0.88em;
+}
+
+.paper-facts {
+  margin-top: var(--chart-space-4);
+}
+
+.chart-body {
+  padding: var(--chart-space-8);
+  background: var(--chart-surface);
+  border: var(--chart-border);
+  column-count: var(--preview-columns, 1);
+  column-gap: var(--chart-space-8);
+}
+
+.preview-section {
+  display: grid;
+  gap: var(--chart-space-3);
+  margin-bottom: var(--chart-space-6);
+  break-inside: avoid;
+}
+
+.preview-section h3,
+.paper-notes h3 {
+  padding-bottom: var(--chart-space-2);
+  border-bottom: var(--chart-border);
+  color: var(--chart-accent);
+  font-size: 0.86em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chart-lines,
+.chart-line-segments {
+  list-style: none;
+}
+
+.chart-lines {
+  display: grid;
+  gap: var(--chart-space-3);
+}
+
+.chart-line-segments {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.15em;
+}
+
+.chart-line-segments li {
+  display: inline-flex;
+  min-width: 0.6em;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: pre;
+}
+
+.chart-line-segments strong {
+  min-height: 1.25em;
+  color: var(--chart-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  font-weight: 700;
+}
+
+.chart-line-segments em {
+  min-height: 1.25em;
+  color: var(--chart-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95em;
+  font-style: normal;
+}
+
+.chart-comment {
+  color: var(--chart-muted);
+  font-size: 0.88em;
+  font-style: italic;
+}
+
+.chart-pagebreak {
+  height: var(--chart-space-6);
+  border-top: 0.0625rem dashed var(--chart-line);
+}
+
+.paper-notes {
+  display: grid;
+  gap: var(--chart-space-3);
+  margin-top: var(--chart-space-8);
+  padding-top: var(--chart-space-5);
+  border-top: var(--chart-border);
+  color: var(--chart-muted);
+  font-size: 0.88em;
+  line-height: 1.6;
+  break-inside: avoid;
+}
+
+.error-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: var(--chart-space-6);
+  background: var(--chart-canvas);
+}
+
+.error-panel {
+  display: grid;
+  gap: var(--chart-space-4);
+  max-width: 30rem;
+  padding: var(--chart-space-8);
+  background: var(--chart-surface);
+  border: var(--chart-border);
+  border-radius: var(--chart-radius);
+}
+
+.error-panel p:not(.eyebrow) {
+  color: var(--chart-muted);
+}
+
+.native-action {
+  width: fit-content;
+  padding: var(--chart-space-3) var(--chart-space-4);
+  border: 0;
+  border-radius: var(--chart-radius);
+  background: var(--chart-accent);
+  color: var(--chart-surface);
+  cursor: pointer;
+}
+
+@media (max-width: 64rem) {
+  :root {
+    --chart-sidebar: 18rem;
+  }
+
+  .metadata-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .studio-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .studio-header {
+    grid-template-columns: 1fr auto;
+    padding: var(--chart-space-3) var(--chart-space-4);
+  }
+
+  .studio-header nav {
+    display: none;
+  }
+
+  .local-status {
+    display: none;
+  }
+
+  .studio-body {
+    grid-template-columns: 1fr;
+  }
+
+  .library-panel {
+    max-height: 18rem;
+    border-right: 0;
+    border-bottom: var(--chart-border);
+  }
+
+  .library-list {
+    max-height: 10rem;
+  }
+
+  .editor-header,
+  .preview-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: var(--chart-space-4);
+  }
+
+  .editor-actions,
+  .preview-toolbar-controls {
+    flex-wrap: wrap;
+  }
+
+  .editor-scroll {
+    padding: var(--chart-space-4);
+  }
+
+  .metadata-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metadata-grid h2 {
+    grid-column: auto;
+  }
+
+  .preview-content {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+
+  .preview-settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: var(--chart-border);
+  }
+
+  .preview-settings > section,
+  .preview-settings > button,
+  .preview-settings > p {
+    grid-column: 1 / -1;
+  }
+
+  .paper-preview {
+    padding: var(--chart-space-4);
+  }
+
+  .chart-body,
+  .paper-header {
+    padding: var(--chart-space-5);
+  }
+}

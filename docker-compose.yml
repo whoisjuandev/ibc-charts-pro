@@ -1,0 +1,11 @@
+services:
+  chart-studio:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_PATH: /app/data/charts.sqlite
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    volumes:
+      - ./data:/app/data
