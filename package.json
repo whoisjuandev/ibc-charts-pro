@@ -11,7 +11,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "video:studio": "remotion studio remotion/entry/index.ts",
+    "video:render": "remotion render remotion/entry/index.ts IbcChartsProPresentation remotion/out/ibc-charts-pro-presentation.mp4",
+    "video:still": "remotion still remotion/entry/index.ts IbcChartsProPresentation remotion/out/ibc-charts-pro-presentation.png --frame=450"
   },
   "keywords": [
     "chordpro",
@@ -27,6 +30,7 @@
     "@astryxdesign/cli": "^0.1.8",
     "@astryxdesign/core": "^0.1.8",
     "@astryxdesign/theme-neutral": "^0.1.8",
+    "@remotion/cli": "^4.0.498",
     "better-sqlite3": "^13.0.1",
     "drizzle-orm": "^0.45.2",
     "marked": "^18.0.7",
@@ -35,7 +39,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",
-    "zod": "^4.4.3"
+    "remotion": "^4.0.498",
+    "zod": "4.3.6"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",

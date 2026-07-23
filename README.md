@@ -131,6 +131,28 @@ PDF generation runs on the server with `pdf-lib` from the same parsed chart mode
 - PDF notes support plain Markdown text extraction rather than full Markdown layout.
 - The SQL file in `drizzle/` is the generated initial schema. It is not an automatic migration runner; back up the database before deliberate schema changes.
 
-## Video presentation (planned)
+## Video presentation
 
-No presentation video is included yet. When the future Remotion workflow is added, its development and render commands will be documented here. This section intentionally does not add video dependencies or scripts today.
+The product presentation is isolated in `remotion/` and uses only local vector shapes and system fonts. It does not load network assets at runtime.
+
+### Quick path
+
+```bash
+npm ci
+npx remotion browser ensure
+npm run video:studio
+npm run video:render
+```
+
+The Studio opens a local preview. The rendered 1920x1080 MP4 is written to `remotion/out/ibc-charts-pro-presentation.mp4`.
+
+### Video commands
+
+| Command | Purpose |
+| --- | --- |
+| `npx remotion browser ensure` | Install or verify the local Chromium used by Remotion. |
+| `npm run video:studio` | Open the Remotion Studio for timeline and composition preview. |
+| `npm run video:render` | Render the `IbcChartsProPresentation` composition to MP4. |
+| `npm run video:still` | Render a still from the editor scene for a quick visual check. |
+
+Copy and timing live in `remotion/components/*Scene.tsx` and `remotion/Presentation.tsx`. The composition is 30 seconds at 30 fps, 1920x1080. Adjust `Sequence` ranges in `Presentation.tsx` when changing the narrative timing, keeping the total at 900 frames unless the duration is intentionally changed in `remotion/Root.tsx`.

@@ -3,6 +3,7 @@ node_modules/
 .next/
 coverage/
 *.tsbuildinfo
+remotion/out/
 
 # Local configuration and secrets
 .env
